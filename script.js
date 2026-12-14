@@ -10,6 +10,26 @@ const questionSets = {
     { choices: ["สะอาด", "สอาด", "สะอาดด", "สะอ๊าด"], correct: 0 },
     { choices: ["กติกา", "กฏิกา", "กะติกา", "กติการ"], correct: 0 },
     { choices: ["โทรศัพท์", "โทรสับ", "โทรศัพย์", "โทรศัพท์์"], correct: 0 },
+    { choices: ["ชื่นชม", "ชื่นช่ม", "ชื่นชมม", "ชืนชม"], correct: 0 },
+    { choices: ["รางวัล", "ราวัล", "รางวาล", "รางวัล์"], correct: 0 },
+    { choices: ["เที่ยงตรง", "เที่ยงตง", "เทียงตรง", "เที่ยงตรงง"], correct: 0 },
+    { choices: ["บริสุทธิ์", "บริสุทธิ", "บริสุทธ์", "บริสุทธ์์"], correct: 0 },
+    { choices: ["เครื่องมือ", "เครืองมือ", "เครื่องมื่อ", "เครื่องมืออ"], correct: 0 },
+    { choices: ["ความดีใจ", "ความดีไจ", "ควานดีใจ", "ความดีใจ๋"], correct: 0 },
+    { choices: ["ภูมิใจ", "ภูมิไจ", "ภูมใจ", "ภูมิใจ๋"], correct: 0 },
+    { choices: ["วันพรุ่งนี้", "วันพรุ้งนี้", "วันพรุ้ง", "วันพรุ่งนี่"], correct: 0 },
+    { choices: ["สิ่งแวดล้อม", "สิ่งวดล้อม", "สิงแวดล้อม", "สิ่งแวดล้อมม"], correct: 0 },
+    { choices: ["อธิบาย", "อธิบายย", "อะธิบาย", "อทิบาย"], correct: 0 },
+    { choices: ["ประหยัด", "ประหยัดด", "ประหยาท", "ประหยัท"], correct: 0 },
+    { choices: ["ขยัน", "คะยัน", "ขัยัน", "ขยันน"], correct: 0 },
+    { choices: ["ช่วยเหลือ", "ช่วยเหลื่อ", "ช่วยเหลีอ", "ช่วยเฮลือ"], correct: 0 },
+    { choices: ["ระมัดระวัง", "ระมัดระวังง", "ระมัดระวาง", "ระมัดระวังค์"], correct: 0 },
+    { choices: ["เคร่งครัด", "เคร่งครัดด", "เคร่งคัด", "เคร่งครัดดด"], correct: 0 },
+    { choices: ["ประหยัดเวลา", "ประหยัดเวหลา", "ประหยัดเวลานา", "ประหยัดเวล้า"], correct: 0 },
+    { choices: ["ความรับผิดชอบ", "ควารับผิดชอบ", "ความรับพิดชอบ", "ความรับผิดชอบบ"], correct: 0 },
+    { choices: ["พฤติกรรม", "พุทธกรรม", "พฤติกรร", "พฤติกรรม่"], correct: 0 },
+    { choices: ["ทัศนศึกษา", "ทัสนศึกษา", "ทัศนะศึกษา", "ทัศนศึกษ"], correct: 0 },
+    { choices: ["ความสามัคคี", "ความสามัคคีี", "ความสามัคคิ", "ความสามารถคคี"], correct: 0 },
   ],
   "ป.5": [
     { choices: ["ผลิตภัณฑ์", "ผลิตภัณท์", "ผลิตภัณฑ", "ผลิตภัณ"], correct: 0 },
@@ -21,7 +41,27 @@ const questionSets = {
     { choices: ["สัมภาษณ์", "สัมพาษณ์", "สัมภาษ", "สัมภาสณ์"], correct: 0 },
     { choices: ["ประณีต", "ปราณีต", "ประนีต", "ประณีตต์"], correct: 0 },
     { choices: ["กะทันหัน", "กระทันหัน", "กะทันฮัน", "กะทันหันท์"], correct: 0 },
-    { choices: ["คำนวณ", "คำนวน", "คำนวณณ์", "คำณวน"], correct: 0 }
+    { choices: ["คำนวณ", "คำนวน", "คำนวณณ์", "คำณวน"], correct: 0 },
+    { choices: ["สิ่งแวดล้อม", "สิ่งวดล้อม", "สิงแวดล้อม", "สิ่งแวดล้อมม"], correct: 0 },
+    { choices: ["อนุรักษ์", "อนุรัก", "อนุรักษ", "อนุรักษณ์"], correct: 0 },
+    { choices: ["ทรัพยากร", "ทรัพยากอน", "ทรัพยาก", "ทรัพยากรร์"], correct: 0 },
+    { choices: ["พลังงาน", "พลังงงาน", "พลังงานน", "พลังงาม"], correct: 0 },
+    { choices: ["ประชาธิปไตย", "ประชาธิบไตย", "ประชาธิปไต", "ประชาธิปไตย์"], correct: 0 },
+    { choices: ["ความรับผิดชอบ", "ควารับผิดชอบ", "ความรับพิดชอบ", "ความรับผิดชอบบ"], correct: 0 },
+    { choices: ["ขยันหมั่นเพียร", "ขยันหมั่นเพีย", "ขยันมั่นเพียร", "ขยันหมั่นเพียร์"], correct: 0 },
+    { choices: ["ประหยัด", "ประหยัดด", "ประหยาท", "ประหยัท"], correct: 0 },
+    { choices: ["มารยาท", "มารยาด", "มารยาย", "มารยาทท"], correct: 0 },
+    { choices: ["คุณธรรม", "คุณธรรมม", "คุณทะราม", "คุณทระธรรม"], correct: 0 },
+    { choices: ["ความเมตตา", "ความเมทตา", "ความเมตตาา", "ความเมตต"], correct: 0 },
+    { choices: ["ความสงบสุข", "ความสงบสุก", "ความสังบสุข", "ความสงบสุขข"], correct: 0 },
+    { choices: ["วัฒนธรรม", "วัดธรรม", "วัฒนธรรมม", "วัฒธนธรรม"], correct: 0 },
+    { choices: ["ภูมิปัญญา", "ภูมิปันญา", "ภูมิปัญญาา", "ภูมิปันญาา"], correct: 0 },
+    { choices: ["ความสามัคคี", "ความสามัคคีี", "ความสามัคคิ", "ความสามัคคี่"], correct: 0 },
+    { choices: ["อารยธรรม", "อารัยธรรม", "อารยธรรมม", "อารยธรรรม"], correct: 0 },
+    { choices: ["สาธารณประโยชน์", "สาธารณะประโยชน์", "สาธารณประโยช", "สาธารณประโยชน์์"], correct: 0 },
+    { choices: ["ธรรมชาติ", "ธรรมชาด", "ธรมชาติ", "ธรรมชาติิ"], correct: 0 },
+    { choices: ["ยุติธรรม", "ยุติธรรมม", "ยุทิธรรม", "ยุติธรม"], correct: 0 },
+    { choices: ["ค่านิยม", "ค่านยิม", "ค่ำนิยม", "ค่านิยมม"], correct: 0 }
   ],
   "ป.6": [
     { choices: ["ปรากฏ", "ปรากฎ", "ปรากด", "ปรากฏ์"], correct: 0 },
@@ -33,7 +73,27 @@ const questionSets = {
     { choices: ["สัมมนา", "สัมนา", "สัมมะนา", "สัมมน่า"], correct: 0 },
     { choices: ["วิทยาศาสตร์", "วิทยาศาตร์", "วิทยาสาสตร์", "วิทยาศาสต์"], correct: 0 },
     { choices: ["สาธารณประโยชน์", "สาธารณะประโยชน์", "สาธารณประโยช", "สาธารณะประโยชน์์"], correct: 0 },
-    { choices: ["อนุรักษ์", "อนุรัก", "อนุรักษ", "อนุรักษณ์"], correct: 0 }
+    { choices: ["อนุรักษ์", "อนุรัก", "อนุรักษ", "อนุรักษณ์"], correct: 0 },
+    { choices: ["สิ่งแวดล้อม", "สิ่งวดล้อม", "สิงแวดล้อม", "สิ่งแวดล้อมม"], correct: 0 },
+    { choices: ["ทรัพยากรธรรมชาติ", "ทรัพยากรธรรมชาด", "ทรัพยากอนธรรมชาติ", "ทรัพยากรธรรมชาติิ"], correct: 0 },
+    { choices: ["เทคโนโลยี", "เทคโนโลยี่", "เทคโนโลอี", "เทคนิคโนโลยี"], correct: 0 },
+    { choices: ["นวัตกรรม", "นวัดกรรม", "นวัตกรร", "นวัตกรรมม"], correct: 0 },
+    { choices: ["ข้อมูล", "ข้อคุล", "ข้อมุล", "ข้อมูลา"], correct: 0 },
+    { choices: ["สังคมศึกษา", "สังคมศึกษ", "สังคมศึกษก", "สังคมศึกษาา"], correct: 0 },
+    { choices: ["พัฒนาการ", "พัฒนาการง", "พัดนาการ", "พัฒนากร"], correct: 0 },
+    { choices: ["สาธารณรัฐ", "สาธารณหัด", "สาธารณะรัฐ", "สาธารณรัฐค์"], correct: 0 },
+    { choices: ["ประชาธิปไตย", "ประชาธิบไตย", "ประชาธิปไต", "ประชาธิปไตย์"], correct: 0 },
+    { choices: ["เสรีภาพ", "เสรึภาพ", "เสรีพาบ", "เสรีภาพม"], correct: 0 },
+    { choices: ["ความรับผิดชอบ", "ควารับผิดชอบ", "ความรับพิดชอบ", "ความรับผิดชอบบ"], correct: 0 },
+    { choices: ["ความสามัคคี", "ความสามัคคีี", "ความสามัคคิ", "ความสามัคคี่"], correct: 0 },
+    { choices: ["ภูมิปัญญา", "ภูมิปันญา", "ภูมิปัญญาา", "ภูมิปันญาา"], correct: 0 },
+    { choices: ["วัฒนธรรม", "วัดธรรม", "วัฒนธรรมม", "วัฒธนธรรม"], correct: 0 },
+    { choices: ["คุณธรรม", "คุณธรรมม", "คุณทะราม", "คุณทระธรรม"], correct: 0 },
+    { choices: ["ยุติธรรม", "ยุติธรรมม", "ยุทิธรรม", "ยุติธรม"], correct: 0 },
+    { choices: ["ธรรมชาติ", "ธรรมชาด", "ธรมชาติ", "ธรรมชาติิ"], correct: 0 },
+    { choices: ["มรดกทางวัฒนธรรม", "มรดกทางวัฒธรรม", "มรดกทางวัดนธรรม", "มรดกทางวัฒนธรรมม"], correct: 0 },
+    { choices: ["การอนุรักษ์", "การอนุรักษ", "การอนุรัก", "การอนุรักษณ์"], correct: 0 },
+    { choices: ["ความปลอดภัย", "ความปลอดพัย", "ความปลอดไทย", "ความปลอดภัยย"], correct: 0 }
   ]
 };
 
@@ -95,6 +155,7 @@ const wrongPenalty = 5;
 const answerRevealDuration = 2000;
 const testAnswerRevealDuration = 850;
 const recordsKey = "thaiSpellingGame.records.v1";
+const googleSheetWebAppUrl = "https://script.google.com/macros/s/AKfycbxNGjhFWZchaLHiqJL0f-O1Qsvg7xUzrcKkH8oMZ-sOwFyAp8v1Z3QeVQSJW-syxys/exec";
 
 let selectedGrade = gradeSelect.value;
 let playerName = "";
@@ -150,11 +211,68 @@ function persistSession() {
   try {
     localStorage.setItem(recordsKey, JSON.stringify(records));
     document.getElementById("recordStatus").textContent = "บันทึกคำตอบล่าสุดแล้ว";
+    syncRecordToGoogleSheet(currentSession);
     return true;
   } catch {
     document.getElementById("recordStatus").textContent = "บันทึกไม่ได้ โปรดออกจากโหมดส่วนตัวของเบราว์เซอร์";
     return false;
   }
+}
+
+async function syncRecordToGoogleSheet(record) {
+  if (!googleSheetWebAppUrl) return false;
+  const payload = JSON.stringify({ action: "save", record });
+
+  // Form POST works reliably on browsers because the Apps Script response is hidden in an iframe.
+  try {
+    const iframeName = `sheet-sync-${Date.now()}-${Math.random().toString(36).slice(2)}`;
+    const iframe = document.createElement("iframe");
+    iframe.name = iframeName;
+    iframe.hidden = true;
+    document.body.append(iframe);
+
+    const form = document.createElement("form");
+    form.method = "POST";
+    form.action = googleSheetWebAppUrl;
+    form.target = iframeName;
+    form.hidden = true;
+    const field = document.createElement("input");
+    field.name = "payload";
+    field.value = payload;
+    form.append(field);
+    document.body.append(form);
+    form.submit();
+    document.getElementById("recordStatus").textContent = "กำลังส่งข้อมูลไป Google Sheet";
+    window.setTimeout(() => { form.remove(); iframe.remove(); }, 15000);
+  } catch (error) {
+    console.warn("ไม่สามารถส่งข้อมูลแบบฟอร์มไป Google Sheet ได้", error);
+  }
+
+  try {
+    await fetch(googleSheetWebAppUrl, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: payload
+    });
+    window.setTimeout(() => {
+      document.getElementById("recordStatus").textContent = "ส่งข้อมูลไป Google Sheet แล้ว";
+    }, 500);
+    window.setTimeout(() => {
+      document.getElementById("recordStatus").textContent = "ส่งข้อมูลไป Google Sheet แล้ว";
+    }, 500);
+    return true;
+  } catch (error) {
+    console.warn("ไม่สามารถส่งข้อมูลไป Google Sheet ได้", error);
+    return false;
+  }
+}
+
+function syncExistingRecordsToGoogleSheet() {
+  const records = loadRecords();
+  records.forEach((record, index) => {
+    window.setTimeout(() => syncRecordToGoogleSheet(record), index * 300);
+  });
 }
 
 function createAnswerLog(question, answer, questionNumber) {
@@ -180,7 +298,7 @@ function startPreTest() {
   postTestScore = 0;
   gameAttempts = 0;
   testIndex = 0;
-  testQuestions = shuffle(questionSets[selectedGrade]);
+  testQuestions = shuffle(questionSets[selectedGrade]).slice(0, 20);
   currentGameAttempt = null;
   const startedAt = new Date().toISOString();
   currentSession = {
@@ -274,6 +392,13 @@ function prepareGame() {
   currentSession.status = "in-progress";
   persistSession();
   gameQuestions = shuffle(questionSets[selectedGrade]);
+  const questProgress = document.getElementById("questProgress");
+  questProgress.setAttribute("aria-valuemax", String(gameQuestions.length));
+  questProgress.replaceChildren(...Array.from({ length: gameQuestions.length }, () => {
+    const mark = document.createElement("span");
+    mark.className = "quest-mark";
+    return mark;
+  }));
   gameIndex = 0;
   gameCorrect = 0;
   timeLeft = startSeconds;
@@ -406,8 +531,8 @@ function finishGame(didSurvive) {
     document.getElementById("gameOverPlayer").textContent = playerName;
     document.getElementById("gameOverGrade").textContent = selectedGrade;
     document.getElementById("gameOverAttempt").textContent = String(gameAttempts);
-    document.getElementById("gameOverCorrect").textContent = `${gameCorrect}/10`;
-    document.getElementById("gameOverMessage").textContent = `${playerName}, ยังเหลืออีก ${10 - gameIndex} ข้อ ลองกลับไปช่วยกันอีกครั้งนะ`;
+    document.getElementById("gameOverCorrect").textContent = `${gameCorrect}/30`;
+    document.getElementById("gameOverMessage").textContent = `${playerName}, ยังเหลืออีก ${30 - gameIndex} ข้อ ลองกลับไปช่วยกันอีกครั้งนะ`;
     showScreen(screens.gameOver);
     return;
   }
@@ -421,10 +546,10 @@ function finishGame(didSurvive) {
   document.getElementById("testEyebrow").textContent = "POST-TEST";
   document.getElementById("postReadyPlayer").textContent = playerName;
   document.getElementById("postReadyGrade").textContent = selectedGrade;
-  document.getElementById("postReadyScore").textContent = `${preTestScore}/10`;
+  document.getElementById("postReadyScore").textContent = `${preTestScore}/20`;
   document.getElementById("postReadyOutcome").textContent = "รอดชีวิต";
   phase = "post";
-  testQuestions = shuffle(questionSets[selectedGrade]);
+  testQuestions = shuffle(questionSets[selectedGrade]).slice(0, 20);
   testIndex = 0;
   testScore = 0;
   document.getElementById("testGrade").textContent = selectedGrade;
@@ -442,10 +567,10 @@ function showResults() {
   saveResult();
   document.getElementById("resultTitle").textContent = survived ? "คุณหนีรอดจากพายุแล้ว!" : "พายุหิมะพัดเวลาหมด";
   document.getElementById("resultMessage").textContent = `${playerName} · ระดับ ${selectedGrade} · ทำแบบทดสอบก่อนและหลังเล่นครบแล้ว`;
-  document.getElementById("preScoreResult").textContent = `${preTestScore}/10`;
-  document.getElementById("postScoreResult").textContent = `${postTestScore}/10`;
+  document.getElementById("preScoreResult").textContent = `${preTestScore}/20`;
+  document.getElementById("postScoreResult").textContent = `${postTestScore}/20`;
   document.getElementById("gameOutcome").textContent = survived ? "รอดชีวิต" : "GAME OVER";
-  document.getElementById("gameCorrectResult").textContent = `${gameCorrect}/10`;
+  document.getElementById("gameCorrectResult").textContent = `${gameCorrect}/30`;
   document.getElementById("improvementResult").textContent = `${difference > 0 ? "+" : ""}${difference}`;
   renderRecords();
   renderLeaderboard();
@@ -508,7 +633,7 @@ function renderRecords() {
 
     const score = document.createElement("strong");
     score.className = "record-score";
-    score.textContent = `${record.score}/100`;
+    score.textContent = `${record.score}/300`;
 
     const outcome = document.createElement("span");
     const isCompleted = !record.status || record.status === "completed";
@@ -567,9 +692,9 @@ function renderLeaderboard() {
     const rounds = document.createElement("td");
     rounds.textContent = String(group.rounds);
     const pre = document.createElement("td");
-    pre.textContent = `${formatAverage(group.preTotal, group.rounds)}/10`;
+    pre.textContent = `${formatAverage(group.preTotal, group.rounds)}/20`;
     const post = document.createElement("td");
-    post.textContent = `${formatAverage(group.postTotal, group.rounds)}/10`;
+    post.textContent = `${formatAverage(group.postTotal, group.rounds)}/20`;
     const total = document.createElement("td");
     total.className = "board-total-score";
     total.textContent = `${group.gamePoints} แต้ม`;
@@ -766,3 +891,8 @@ document.addEventListener("keydown", (event) => {
 
 renderRecords();
 renderLeaderboard();
+syncExistingRecordsToGoogleSheet();
+document.getElementById("syncSheetsButton")?.addEventListener("click", () => {
+  document.getElementById("recordStatus").textContent = "กำลังส่งข้อมูลทั้งหมดไป Google Sheet";
+  syncExistingRecordsToGoogleSheet();
+});

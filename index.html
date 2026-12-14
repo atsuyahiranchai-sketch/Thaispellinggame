@@ -53,7 +53,7 @@
 
         <div class="mission-note">
           <span class="note-icon" aria-hidden="true">✳</span>
-          <span>10 ข้อ · คำถูก +5 วินาที · คำผิด −5 วินาที</span>
+          <span>30 ข้อ · คำถูก +5 วินาที · คำผิด −5 วินาที</span>
         </div>
       </div>
 
@@ -78,6 +78,7 @@
         <div class="scoreboard-heading"><div><p class="scoreboard-kicker">สมุดบันทึกนักสำรวจ</p><h2 id="scoreboardTitle">ผลการเล่นล่าสุด</h2></div><button class="board-link" id="openStatusBoardButton" type="button">ดูคะแนนรวม <span aria-hidden="true">↗</span></button></div>
         <div class="record-list" id="recordList" aria-live="polite"></div>
         <p class="record-status" id="recordStatus"></p>
+        <button class="board-link" id="syncSheetsButton" type="button">ส่งข้อมูลไป Google Sheet อีกครั้ง ↗</button>
       </section>
 
       <footer class="home-footer">
@@ -112,7 +113,7 @@
         <span class="mission-tag"><span id="testPhaseLabel">แบบทดสอบก่อนเล่น</span> · <span id="testGrade">ป.4</span> · <span id="testPlayerName"></span></span>
       </div>
       <div class="test-content">
-        <div class="test-progress-row"><span id="testQuestionNumber">ข้อ 1 จาก 10</span><span>คะแนน <strong id="testScore">0</strong></span></div>
+        <div class="test-progress-row"><span id="testQuestionNumber">ข้อ 1 จาก 20</span><span>คะแนน <strong id="testScore">0</strong></span></div>
         <div class="test-progress"><div id="testProgressBar"></div></div>
         <p class="eyebrow"><span class="eyebrow-line"></span><span id="testEyebrow">PRE-TEST</span></p>
         <h2 id="testTitle">เลือกคำที่สะกดถูกต้อง</h2>
@@ -135,7 +136,7 @@
         <div class="checkpoint-summary">
           <span>นักสำรวจ<strong id="postReadyPlayer">-</strong></span>
           <span>ระดับชั้น<strong id="postReadyGrade">-</strong></span>
-          <span>Pre-test<strong id="postReadyScore">0/10</strong></span>
+          <span>Pre-test<strong id="postReadyScore">0/20</strong></span>
           <span>ผลภารกิจ<strong id="postReadyOutcome">รอดชีวิต</strong></span>
         </div>
         <button class="primary-button" id="startPostTestButton" type="button"><span>พร้อมแล้ว เริ่ม Post-test</span><span class="button-arrow" aria-hidden="true">↗</span></button>
@@ -148,7 +149,7 @@
         <div class="timer-caption"><span class="timer-symbol" aria-hidden="true">◷</span><span>เวลาหนีเอาตัวรอด</span><strong><span id="timeText">35</span><small> วินาที</small></strong></div>
         <div class="timer-track" role="progressbar" aria-label="เวลาที่เหลือ" aria-valuemin="0" aria-valuemax="60" aria-valuenow="35"><div id="timeBar"></div></div>
         <div class="game-counter"><span id="questionCount">ข้อ 1 / 10</span><span id="gamePlayerName"></span><span id="gameGrade">ป.4</span></div>
-        <div class="quest-progress" id="questProgress" role="progressbar" aria-label="ความคืบหน้าภารกิจ" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"><span class="quest-mark"></span><span class="quest-mark"></span><span class="quest-mark"></span><span class="quest-mark"></span><span class="quest-mark"></span><span class="quest-mark"></span><span class="quest-mark"></span><span class="quest-mark"></span><span class="quest-mark"></span><span class="quest-mark"></span></div>
+        <div class="quest-progress" id="questProgress" role="progressbar" aria-label="ความคืบหน้าภารกิจ" aria-valuemin="0" aria-valuemax="30" aria-valuenow="0"></div>
       </div>
       <div class="arena-heading"><div class="arena-heading-copy"><p class="eyebrow"><span class="eyebrow-line"></span> เลือกคำที่สะกดถูก</p><h2 id="playTitle">เล็งแล้วต่อยเลย!</h2></div><div class="arena-companion"><div class="play-pal" aria-hidden="true"><span class="buddy-character"><span class="buddy-ear ear-left"></span><span class="buddy-ear ear-right"></span><span class="buddy-body"></span><span class="buddy-flipper flipper-left"></span><span class="buddy-flipper flipper-right"></span><span class="buddy-scarf"></span><span class="buddy-head"><span class="buddy-eye eye-left"></span><span class="buddy-eye eye-right"></span><span class="buddy-cheek cheek-left"></span><span class="buddy-cheek cheek-right"></span><span class="buddy-nose"></span><span class="buddy-smile"></span></span></span></div><p class="arena-help" id="gameFeedback" role="status" aria-live="polite">เล็งมือไปยังมุมของคำตอบ แล้วพุ่งหมัด!</p></div></div>
       <div class="arena" id="arena">
@@ -176,7 +177,7 @@
         <div class="answer-reveal-copy"><strong id="answerRevealTitle">ต่อยคำที่คิดว่าถูก แล้วดูเฉลย!</strong><p><b id="answerRevealWord" hidden></b><span id="answerRevealNote" hidden></span></p></div>
         <span class="answer-reveal-mark" aria-hidden="true">📖</span>
       </div>
-      <div class="arena-footer"><span>ตอบครบ 10 ข้อเพื่อหนีออกจากพายุ</span><span id="inputMode">คลิกก้อนน้ำแข็งเพื่อเลือกแทนได้</span></div>
+      <div class="arena-footer"><span>ตอบครบ 30 ข้อเพื่อหนีออกจากพายุ</span><span id="inputMode">คลิกก้อนน้ำแข็งเพื่อเลือกแทนได้</span></div>
     </section>
 
     <section class="screen game-over-screen hidden" id="gameOverScreen" aria-labelledby="gameOverTitle">
@@ -185,7 +186,7 @@
         <p class="eyebrow"><span class="eyebrow-line"></span> TRY AGAIN</p>
         <h2 id="gameOverTitle">พายุยังไม่ยอมแพ้!</h2>
         <p class="game-over-message" id="gameOverMessage">พักหายใจ แล้วกลับไปช่วยกันต่อยน้ำแข็งอีกครั้ง</p>
-        <div class="retry-summary"><span>นักสำรวจ<strong id="gameOverPlayer">-</strong></span><span>ระดับ<strong id="gameOverGrade">-</strong></span><span>รอบที่<strong id="gameOverAttempt">1</strong></span><span>ตอบถูก<strong id="gameOverCorrect">0/10</strong></span></div>
+        <div class="retry-summary"><span>นักสำรวจ<strong id="gameOverPlayer">-</strong></span><span>ระดับ<strong id="gameOverGrade">-</strong></span><span>รอบที่<strong id="gameOverAttempt">1</strong></span><span>ตอบถูก<strong id="gameOverCorrect">0/30</strong></span></div>
         <button class="primary-button retry-game-button" id="retryGameButton" type="button"><span>ลองใหม่อีกครั้ง</span><span class="button-arrow" aria-hidden="true">↻</span></button>
         <button class="text-button game-over-home-button" id="gameOverHomeButton" type="button">กลับหน้าแรก</button>
       </div>
@@ -197,7 +198,7 @@
       <h2 id="resultTitle">รายงานภารกิจ</h2>
       <p class="result-copy" id="resultMessage"></p>
       <div class="result-score"><span>ผลการสะกดคำ</span><div class="score-comparison"><strong><span id="preScoreResult">0</span><small> ก่อนเล่น</small></strong><span class="score-arrow" aria-hidden="true">→</span><strong><span id="postScoreResult">0</span><small> หลังเล่น</small></strong></div></div>
-      <div class="result-stats"><div><strong id="gameOutcome">รอด</strong><span>ผลภารกิจ</span></div><div><strong id="gameCorrectResult">0/10</strong><span>ตอบถูกในเกม</span></div><div><strong id="improvementResult">+0</strong><span>พัฒนาการ</span></div></div>
+      <div class="result-stats"><div><strong id="gameOutcome">รอด</strong><span>ผลภารกิจ</span></div><div><strong id="gameCorrectResult">0/30</strong><span>ตอบถูกในเกม</span></div><div><strong id="improvementResult">+0</strong><span>พัฒนาการ</span></div></div>
       <button class="primary-button replay-button" id="replayButton" type="button"><span>เริ่มภารกิจใหม่</span><span class="button-arrow" aria-hidden="true">↗</span></button>
       <button class="text-button back-button" id="backButton" type="button">กลับหน้าเริ่มต้น</button>
     </section>

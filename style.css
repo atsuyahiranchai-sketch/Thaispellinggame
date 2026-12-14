@@ -737,7 +737,7 @@ body {
 }
 
 .timer-header { position: relative; padding-bottom: 15px; }
-.quest-progress { display: grid; grid-column: 1 / -1; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 5px; padding: 3px 2px 0; }
+.quest-progress { display: grid; grid-column: 1 / -1; grid-template-columns: repeat(30, minmax(0, 1fr)); gap: 5px; padding: 3px 2px 0; }
 .quest-mark { display: grid; min-width: 0; height: 18px; place-items: center; color: #9cc9dc; font-size: 15px; line-height: 1; opacity: .62; transition: color .25s, transform .25s, opacity .25s, filter .25s; }
 .quest-mark::before { width: 10px; height: 13px; border: 1px solid rgba(255,255,255,.92); background: #acd9e9; clip-path: polygon(50% 0, 94% 28%, 82% 76%, 50% 100%, 18% 76%, 6% 28%); content: ''; }
 .quest-mark.is-current { color: #f0a448; opacity: 1; transform: scale(1.2); filter: drop-shadow(0 0 4px rgba(255, 199, 94, .72)); animation: crystal-pulse .9s ease-in-out infinite alternate; }
