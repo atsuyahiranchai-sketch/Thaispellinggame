@@ -145,6 +145,15 @@
     </section>
 
     <section class="screen play-screen hidden" id="playScreen" aria-labelledby="playTitle">
+      <div class="camera-panel game-camera-background">
+        <div class="camera-frame" id="cameraFrame">
+          <video id="cameraVideo" autoplay muted playsinline></video>
+          <canvas id="handCanvas" aria-hidden="true"></canvas>
+          <div class="camera-placeholder" id="cameraPlaceholder"><span class="camera-icon" aria-hidden="true">◎</span><strong>กล้องพร้อมแล้วหรือยัง?</strong><span>อนุญาตการใช้กล้องเพื่อเริ่มจับมือ</span></div>
+          <div class="tracking-label" id="trackingLabel"><span class="tracker-dot"></span> HAND TRACKING</div>
+        </div>
+        <div class="camera-status" id="cameraStatus" role="status">ยังไม่ได้เปิดกล้อง</div>
+      </div>
       <div class="timer-header">
         <div class="timer-caption"><span class="timer-symbol" aria-hidden="true">◷</span><span>เวลาหนีเอาตัวรอด</span><strong><span id="timeText">35</span><small> วินาที</small></strong></div>
         <div class="timer-track" role="progressbar" aria-label="เวลาที่เหลือ" aria-valuemin="0" aria-valuemax="60" aria-valuenow="35"><div id="timeBar"></div></div>
@@ -153,15 +162,6 @@
       </div>
       <div class="arena-heading"><div class="arena-heading-copy"><p class="eyebrow"><span class="eyebrow-line"></span> เลือกคำที่สะกดถูก</p><h2 id="playTitle">เล็งแล้วต่อยเลย!</h2></div><div class="arena-companion"><div class="play-pal" aria-hidden="true"><span class="buddy-character"><span class="buddy-ear ear-left"></span><span class="buddy-ear ear-right"></span><span class="buddy-body"></span><span class="buddy-flipper flipper-left"></span><span class="buddy-flipper flipper-right"></span><span class="buddy-scarf"></span><span class="buddy-head"><span class="buddy-eye eye-left"></span><span class="buddy-eye eye-right"></span><span class="buddy-cheek cheek-left"></span><span class="buddy-cheek cheek-right"></span><span class="buddy-nose"></span><span class="buddy-smile"></span></span></span></div><p class="arena-help" id="gameFeedback" role="status" aria-live="polite">เล็งมือไปยังมุมของคำตอบ แล้วพุ่งหมัด!</p></div></div>
       <div class="arena" id="arena">
-        <div class="camera-panel game-camera-background">
-          <div class="camera-frame" id="cameraFrame">
-            <video id="cameraVideo" autoplay muted playsinline></video>
-            <canvas id="handCanvas" aria-hidden="true"></canvas>
-            <div class="camera-placeholder" id="cameraPlaceholder"><span class="camera-icon" aria-hidden="true">◎</span><strong>กล้องพร้อมแล้วหรือยัง?</strong><span>อนุญาตการใช้กล้องเพื่อเริ่มจับมือ</span></div>
-            <div class="tracking-label" id="trackingLabel"><span class="tracker-dot"></span> HAND TRACKING</div>
-          </div>
-          <div class="camera-status" id="cameraStatus" role="status">ยังไม่ได้เปิดกล้อง</div>
-        </div>
         <button class="ice-option arena-ice left-ice left-top-ice" type="button" data-zone="left-top" aria-label="ต่อยก้อนน้ำแข็งซ้ายบน"><span class="ice-facet" aria-hidden="true"></span><span class="ice-glint" aria-hidden="true"></span><span class="ice-index">ซ้ายบน</span><span class="ice-word"></span><span class="ice-crack" aria-hidden="true">✳</span></button>
         <button class="ice-option arena-ice left-ice left-bottom-ice" type="button" data-zone="left-bottom" aria-label="ต่อยก้อนน้ำแข็งซ้ายล่าง"><span class="ice-facet" aria-hidden="true"></span><span class="ice-glint" aria-hidden="true"></span><span class="ice-index">ซ้ายล่าง</span><span class="ice-word"></span><span class="ice-crack" aria-hidden="true">✳</span></button>
         <button class="ice-option arena-ice right-ice right-top-ice" type="button" data-zone="right-top" aria-label="ต่อยก้อนน้ำแข็งขวาบน"><span class="ice-facet" aria-hidden="true"></span><span class="ice-glint" aria-hidden="true"></span><span class="ice-index">ขวาบน</span><span class="ice-word"></span><span class="ice-crack" aria-hidden="true">✳</span></button>
