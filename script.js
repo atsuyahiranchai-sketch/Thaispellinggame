@@ -773,6 +773,11 @@ function cameraLoop() {
 function handleHandResults(results) {
   const width = canvas.clientWidth;
   const height = canvas.clientHeight;
+  const scale = Math.max(width / video.videoWidth, height / video.videoHeight);
+  const renderedWidth = video.videoWidth * scale;
+  const renderedHeight = video.videoHeight * scale;
+  const offsetX = (width - renderedWidth) / 2;
+  const offsetY = (height - renderedHeight) / 2;
   if (canvas.width !== width || canvas.height !== height) {
     canvas.width = width;
     canvas.height = height;
@@ -790,20 +795,23 @@ function handleHandResults(results) {
   canvasContext.lineWidth = 3;
   connections.forEach(([from, to]) => {
     canvasContext.beginPath();
-    canvasContext.moveTo(landmarks[from].x * width, landmarks[from].y * height);
-    canvasContext.lineTo(landmarks[to].x * width, landmarks[to].y * height);
+    canvasContext.moveTo(landmarks[from].x * renderedWidth + offsetX, landmarks[from].y * renderedHeight + offsetY);
+    canvasContext.lineTo(landmarks[to].x * renderedWidth + offsetX, landmarks[to].y * renderedHeight + offsetY);
     canvasContext.stroke();
   });
   landmarks.forEach((point) => {
     canvasContext.beginPath();
-    canvasContext.arc(point.x * width, point.y * height, 3, 0, Math.PI * 2);
+    canvasContext.arc(point.x * renderedWidth + offsetX, point.y * renderedHeight + offsetY, 3, 0, Math.PI * 2);
     canvasContext.fillStyle = "#efffe3";
     canvasContext.fill();
   });
 
   const wrist = landmarks[0];
   const palm = landmarks[9];
-  const point = { x: 1 - palm.x, y: palm.y };
+  const point = {
+    x: ((1 - palm.x) * renderedWidth + offsetX) / width,
+    y: (palm.y * renderedHeight + offsetY) / height,
+  };
   const speed = previousHandPoint ? Math.hypot(point.x - previousHandPoint.x, point.y - previousHandPoint.y) : 0;
   previousHandPoint = point;
   document.getElementById("cameraStatus").textContent = "พบมือแล้ว · กำหมัดแล้วพุ่งมือเพื่อต่อย";
@@ -812,11 +820,15 @@ function handleHandResults(results) {
   const now = performance.now();
   if (curledFingers >= 3 && speed > 0.075 && now - lastPunchAt > 850) {
     lastPunchAt = now;
-    const side = point.x < 0.5 ? "left" : "right";
-    const row = point.y < 0.5 ? "top" : "bottom";
-    const target = `${side}-${row}`;
-    const targetButton = iceButtons.find((button) => button.dataset.zone === target);
+    const frameBounds = document.getElementById("cameraFrame").getBoundingClientRect();
+    const screenX = frameBounds.left + point.x * frameBounds.width;
+    const screenY = frameBounds.top + point.y * frameBounds.height;
+    const targetButton = iceButtons.find((button) => {
+      const bounds = button.getBoundingClientRect();
+      return screenX >= bounds.left && screenX <= bounds.right && screenY >= bounds.top && screenY <= bounds.bottom;
+    });
     if (targetButton && !targetButton.disabled) {
+      const [side, row] = targetButton.dataset.zone.split("-");
       document.getElementById("cameraStatus").textContent = `ต่อยก้อนน้ำแข็ง${side === "left" ? "ซ้าย" : "ขวา"}${row === "top" ? "บน" : "ล่าง"}!`;
       chooseIce(targetButton);
     }
