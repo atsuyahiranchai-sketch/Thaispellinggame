@@ -737,6 +737,9 @@ async function startCamera() {
     stream = cameraStream;
     video.srcObject = stream;
     await video.play();
+    if (video.videoWidth && video.videoHeight) {
+      document.getElementById("cameraFrame").style.aspectRatio = `${video.videoWidth} / ${video.videoHeight}`;
+    }
     if (screens.game.classList.contains("hidden")) {
       stopCamera();
       return;
