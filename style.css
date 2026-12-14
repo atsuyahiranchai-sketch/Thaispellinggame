@@ -934,3 +934,21 @@ body {
   .arena { padding-bottom: 38px; }
   .rolling-snowball { width: 20px; height: 20px; bottom: 5px; }
 }
+
+.arena { --arena-padding: clamp(12px, 2vw, 22px); isolation: isolate; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: clamp(8px, 1.5vw, 18px); min-height: clamp(360px, 48vh, 540px); padding: var(--arena-padding); }
+.camera-panel.game-camera-background { position: absolute; inset: calc(-1 * var(--arena-padding)); z-index: 0; grid-column: 1 / -1; grid-row: 1 / -1; justify-self: stretch; align-self: stretch; width: auto; height: auto; min-width: 0; padding: 0; overflow: hidden; border: 0; border-radius: 0; background: #183d4b; box-shadow: none; transform: none; }
+.camera-panel.game-camera-background .camera-frame { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; border-radius: 0; }
+.camera-panel.game-camera-background .camera-frame video, .camera-panel.game-camera-background .camera-frame canvas { width: 100%; height: 100%; object-fit: cover; }
+.camera-panel.game-camera-background .camera-frame video { opacity: .76; filter: brightness(.72) saturate(.8); }
+.camera-panel.game-camera-background .camera-status { position: absolute; right: 12px; bottom: 10px; left: 12px; z-index: 3; width: fit-content; min-height: 0; margin: 0 auto; padding: 5px 10px; border-radius: 999px; color: #fff; background: rgba(15, 44, 58, .78); }
+.camera-panel.game-camera-background .tracking-label { top: 12px; left: 12px; }
+.arena > .arena-ice { position: relative; z-index: 1; width: 100%; height: 100%; min-height: 0; }
+.left-top-ice { grid-column: 1; grid-row: 1; }
+.right-top-ice { grid-column: 2; grid-row: 1; }
+.left-bottom-ice { grid-column: 1; grid-row: 2; }
+.right-bottom-ice { grid-column: 2; grid-row: 2; }
+
+@media (max-width: 760px) {
+  .arena { --arena-padding: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); min-height: clamp(330px, 55vh, 500px); }
+  .arena > .arena-ice { min-height: 0; }
+}
