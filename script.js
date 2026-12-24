@@ -180,7 +180,8 @@ let stream = null;
 let handTracker = null;
 let cameraFrameId = null;
 let processingFrame = false;
-let previousHandPoint = null;
+let handTrackingError = false;
+let handMotionHistory = [];
 let lastPunchAt = 0;
 let gameFinished = false;
 const sheetSyncingSessionIds = new Set();
@@ -704,9 +705,16 @@ function formatRecordDate(value) {
 
 async function startCamera() {
   const status = document.getElementById("cameraStatus");
+  if (!window.isSecureContext) {
+    status.textContent = "กล้องต้องเปิดผ่าน HTTPS ก่อนจึงจะขออนุญาตได้ · ใช้คลิกก้อนน้ำแข็งแทนได้";
+    document.getElementById("inputMode").textContent = "ต้องเปิดเว็บไซต์ผ่าน HTTPS เพื่อใช้กล้อง";
+    cameraPlaceholder.querySelector("span:last-child").textContent = "เปิดเว็บไซต์ผ่าน HTTPS แล้วอนุญาตการใช้กล้อง";
+    return;
+  }
   if (!navigator.mediaDevices?.getUserMedia) {
-    status.textContent = "กล้องใช้ไม่ได้ในหน้านี้ · คลิกก้อนน้ำแข็งเพื่อตอบ";
+    status.textContent = "เบราว์เซอร์นี้ไม่รองรับการใช้กล้อง · คลิกก้อนน้ำแข็งเพื่อตอบ";
     document.getElementById("inputMode").textContent = "โหมดสำรอง: คลิกก้อนน้ำแข็ง";
+    cameraPlaceholder.querySelector("span:last-child").textContent = "โปรดเปิดผ่าน HTTPS และใช้เบราว์เซอร์ที่รองรับกล้อง";
     return;
   }
   if (typeof Hands === "undefined") {
@@ -717,7 +725,15 @@ async function startCamera() {
 
   status.textContent = "กำลังขออนุญาตใช้กล้อง...";
   try {
-    const cameraStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" }, audio: false });
+    const cameraStream = await navigator.mediaDevices.getUserMedia({
+      video: {
+        facingMode: { ideal: "user" },
+        width: { ideal: 640 },
+        height: { ideal: 480 },
+        frameRate: { ideal: 24, max: 30 }
+      },
+      audio: false
+    });
     if (screens.game.classList.contains("hidden")) {
       cameraStream.getTracks().forEach((track) => track.stop());
       return;
@@ -734,26 +750,45 @@ async function startCamera() {
     }
     cameraPlaceholder.hidden = true;
     handTracker = new Hands({ locateFile: (file) => `https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/${file}` });
-    handTracker.setOptions({ maxNumHands: 1, modelComplexity: 1, minDetectionConfidence: 0.65, minTrackingConfidence: 0.55 });
+    const mobileDevice = navigator.maxTouchPoints > 1 || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+    handTracker.setOptions({
+      maxNumHands: 1,
+      modelComplexity: mobileDevice ? 0 : 1,
+      minDetectionConfidence: 0.55,
+      minTrackingConfidence: 0.45
+    });
     handTracker.onResults(handleHandResults);
     status.textContent = "กล้องทำงานแล้ว · ยกมือให้อยู่ในกรอบ";
     document.getElementById("inputMode").textContent = "เล็งมือไปยังคำตอบทั้ง 4 ช่องแล้วพุ่งมือ";
-    previousHandPoint = null;
+    handMotionHistory = [];
+    handTrackingError = false;
     cameraLoop();
   } catch (error) {
     stopCamera();
     cameraPlaceholder.hidden = false;
-    const message = error.name === "NotAllowedError" ? "ไม่ได้รับอนุญาตใช้กล้อง" : "เปิดกล้องไม่สำเร็จ";
+    const message = error.name === "NotAllowedError"
+      ? "การใช้กล้องถูกปฏิเสธหรือถูกบล็อก · ตรวจสิทธิ์กล้องของเว็บไซต์"
+      : error.name === "NotFoundError"
+        ? "ไม่พบกล้องบนอุปกรณ์นี้"
+        : error.name === "NotReadableError"
+          ? "กล้องกำลังถูกใช้งานโดยแอปอื่น"
+          : "เปิดกล้องไม่สำเร็จ";
     status.textContent = `${message} · คลิกก้อนน้ำแข็งเพื่อตอบ`;
     document.getElementById("inputMode").textContent = "โหมดสำรอง: คลิกก้อนน้ำแข็ง";
+    cameraPlaceholder.querySelector("span:last-child").textContent = message;
   }
 }
 
 function cameraLoop() {
   if (!stream) return;
-  if (video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA && !processingFrame && handTracker) {
+  if (video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA && !processingFrame && handTracker && !handTrackingError) {
     processingFrame = true;
-    handTracker.send({ image: video }).catch(() => {}).finally(() => { processingFrame = false; });
+    handTracker.send({ image: video }).catch((error) => {
+      handTrackingError = true;
+      console.error("MediaPipe Hands could not process a camera frame", error);
+      document.getElementById("cameraStatus").textContent = "ระบบติดตามมือขัดข้อง · คลิกก้อนน้ำแข็งเพื่อตอบ";
+      document.getElementById("inputMode").textContent = "โหมดสำรอง: คลิกก้อนน้ำแข็ง";
+    }).finally(() => { processingFrame = false; });
   }
   cameraFrameId = window.requestAnimationFrame(cameraLoop);
 }
@@ -773,7 +808,6 @@ function handleHandResults(results) {
   canvasContext.clearRect(0, 0, width, height);
   const landmarks = results.multiHandLandmarks?.[0];
   if (!landmarks) {
-    previousHandPoint = null;
     document.getElementById("cameraStatus").textContent = "ยังไม่พบมือ · วางมือในกรอบกล้อง";
     return;
   }
@@ -800,25 +834,33 @@ function handleHandResults(results) {
   const point = {
     x: (width - (palmCenter.x * renderedWidth + offsetX)) / width,
     y: (palmCenter.y * renderedHeight + offsetY) / height,
+    z: ((wrist.z || 0) + (palm.z || 0)) / 2,
+    palmSpan: Math.hypot(wrist.x - palm.x, wrist.y - palm.y)
   };
   const now = performance.now();
-  const elapsed = previousHandPoint ? now - previousHandPoint.time : 0;
-  const displacement = previousHandPoint ? Math.hypot(point.x - previousHandPoint.x, point.y - previousHandPoint.y) : 0;
+  handMotionHistory.push({ ...point, time: now });
+  while (handMotionHistory.length > 1 && now - handMotionHistory[0].time > 600) {
+    handMotionHistory.shift();
+  }
+  const motionStart = handMotionHistory[0];
+  const elapsed = now - motionStart.time;
+  const displacement = Math.hypot(point.x - motionStart.x, point.y - motionStart.y);
   const speed = elapsed > 0 ? displacement / (elapsed / 1000) : 0;
-  const previousPoint = previousHandPoint;
-  previousHandPoint = { ...point, time: now };
+  const depthAdvance = motionStart.z - point.z;
+  const palmExpansion = motionStart.palmSpan > 0 ? point.palmSpan / motionStart.palmSpan : 1;
   document.getElementById("cameraStatus").textContent = "พบมือแล้ว · เล็งไปยังคำตอบแล้วพุ่งมือเพื่อต่อย";
 
-  const punchDetected = previousPoint &&
-    elapsed <= 300 &&
-    displacement >= 0.025 &&
-    speed >= 0.2;
+  const punchDetected = elapsed >= 50 && elapsed <= 600 && (
+    (displacement >= 0.035 && speed >= 0.12) ||
+    depthAdvance >= 0.025 ||
+    palmExpansion >= 1.15
+  );
   if (!punchDetected || (lastPunchAt && now - lastPunchAt <= 850) || locked) return;
 
   const frameBounds = document.getElementById("cameraFrame").getBoundingClientRect();
   const start = {
-    x: frameBounds.left + previousPoint.x * frameBounds.width,
-    y: frameBounds.top + previousPoint.y * frameBounds.height
+    x: frameBounds.left + motionStart.x * frameBounds.width,
+    y: frameBounds.top + motionStart.y * frameBounds.height
   };
   const end = {
     x: frameBounds.left + point.x * frameBounds.width,
@@ -891,7 +933,7 @@ function stopCamera() {
   if (handTracker) handTracker.close();
   handTracker = null;
   processingFrame = false;
-  previousHandPoint = null;
+  handMotionHistory = [];
   canvasContext.clearRect(0, 0, canvas.width, canvas.height);
 }
 
