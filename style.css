@@ -587,7 +587,7 @@ body {
 .board-footnote { margin: 12px 2px; color: #84999e; font-size: 10px; }
 
 .arena { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); align-items: stretch; align-content: center; height: 340px; min-height: 340px; }
-.arena-ice { width: 100%; min-width: 0; min-height: 106px; }
+.arena-ice { width: 80%; height: 76%; min-width: 0; min-height: 88px; padding: 12px 8px; justify-self: center; align-self: center; }
 .left-top-ice { grid-column: 1; grid-row: 1; }
 .left-bottom-ice { grid-column: 1; grid-row: 2; }
 .right-top-ice { grid-column: 2; grid-row: 1; }
@@ -608,7 +608,7 @@ body {
   .right-top-ice { grid-column: 2; grid-row: 1; }
   .left-bottom-ice { grid-column: 1; grid-row: 2; }
   .right-bottom-ice { grid-column: 2; grid-row: 2; }
-  .arena-ice { min-height: clamp(92px, 24vw, 120px); }
+  .arena-ice { min-height: 76px; padding: 10px 6px; }
   .arena-ice .ice-word { font-size: clamp(15px, 4vw, 21px); }
   .board-footnote { line-height: 1.6; }
 }
@@ -617,7 +617,7 @@ body {
   .status-board-screen { padding-right: 16px; padding-left: 16px; }
   .board-title-row h2 { font-size: 21px; }
   .board-medal { width: 48px; height: 48px; font-size: 27px; }
-  .arena-ice { min-height: 88px; padding: 12px 4px; }
+  .arena-ice { min-height: 72px; padding: 8px 4px; }
   .arena-ice .ice-index { top: 6px; left: 7px; font-size: 8px; }
   .arena-ice .ice-word { font-size: 14px; }
 }
