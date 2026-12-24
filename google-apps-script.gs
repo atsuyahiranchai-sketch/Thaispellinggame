@@ -47,41 +47,50 @@ function doPost(request) {
 }
 
 function saveRecord(record) {
-  const sheet = getSheet(false);
-  const row = [
-    record.id || '',
-    String(record.player || '').trim(),
-    record.grade || '',
-    record.status || '',
-    numberValue(record.score),
-    numberValue(record.correct),
-    numberValue(record.preTest),
-    numberValue(record.postTest),
-    record.survived === true,
-    numberValue(record.attempts),
-    numberValue(record.timeLeft),
-    record.startedAt || '',
-    record.lastActivityAt || record.playedAt || '',
-    record.completedAt || '',
-    JSON.stringify(record)
-  ];
+  const recordId = String(record.id || '').trim();
+  if (!recordId) throw new Error('ไม่มีรหัสรอบการเล่น');
 
-  const lastRow = sheet.getLastRow();
-  let targetRow = 0;
-  if (record.id && lastRow >= 2) {
-    const ids = sheet.getRange(2, 1, lastRow - 1, 1).getValues();
-    for (let index = 0; index < ids.length; index += 1) {
-      if (String(ids[index][0]) === String(record.id)) {
-        targetRow = index + 2;
-        break;
+  const lock = LockService.getScriptLock();
+  lock.waitLock(30000);
+  try {
+    const sheet = getSheet(false);
+    const row = [
+      recordId,
+      String(record.player || '').trim(),
+      record.grade || '',
+      record.status || '',
+      numberValue(record.score),
+      numberValue(record.correct),
+      numberValue(record.preTest),
+      numberValue(record.postTest),
+      record.survived === true,
+      numberValue(record.attempts),
+      numberValue(record.timeLeft),
+      record.startedAt || '',
+      record.lastActivityAt || record.playedAt || '',
+      record.completedAt || '',
+      JSON.stringify(record)
+    ];
+
+    const lastRow = sheet.getLastRow();
+    let targetRow = 0;
+    if (lastRow >= 2) {
+      const ids = sheet.getRange(2, 1, lastRow - 1, 1).getValues();
+      for (let index = 0; index < ids.length; index += 1) {
+        if (String(ids[index][0]) === recordId) {
+          targetRow = index + 2;
+          break;
+        }
       }
     }
-  }
 
-  if (targetRow > 0) {
-    sheet.getRange(targetRow, 1, 1, HEADERS.length).setValues([row]);
-  } else {
-    sheet.appendRow(row);
+    if (targetRow > 0) {
+      sheet.getRange(targetRow, 1, 1, HEADERS.length).setValues([row]);
+    } else {
+      sheet.appendRow(row);
+    }
+  } finally {
+    lock.releaseLock();
   }
 }
 

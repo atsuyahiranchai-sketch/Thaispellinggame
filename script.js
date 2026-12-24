@@ -182,6 +182,8 @@ let cameraFrameId = null;
 let processingFrame = false;
 let previousHandPoint = null;
 let lastPunchAt = 0;
+let gameFinished = false;
+const sheetSyncingSessionIds = new Set();
 
 function showScreen(screen) {
   Object.values(screens).forEach((item) => item.classList.add("hidden"));
@@ -211,7 +213,6 @@ function persistSession() {
   try {
     localStorage.setItem(recordsKey, JSON.stringify(records));
     document.getElementById("recordStatus").textContent = "บันทึกคำตอบล่าสุดแล้ว";
-    syncRecordToGoogleSheet(currentSession);
     return true;
   } catch {
     document.getElementById("recordStatus").textContent = "บันทึกไม่ได้ โปรดออกจากโหมดส่วนตัวของเบราว์เซอร์";
@@ -221,34 +222,16 @@ function persistSession() {
 
 async function syncRecordToGoogleSheet(record) {
   if (!googleSheetWebAppUrl) return false;
-  const payload = JSON.stringify({ action: "save", record });
-
-  // Form POST works reliably on browsers because the Apps Script response is hidden in an iframe.
-  try {
-    const iframeName = `sheet-sync-${Date.now()}-${Math.random().toString(36).slice(2)}`;
-    const iframe = document.createElement("iframe");
-    iframe.name = iframeName;
-    iframe.hidden = true;
-    document.body.append(iframe);
-
-    const form = document.createElement("form");
-    form.method = "POST";
-    form.action = googleSheetWebAppUrl;
-    form.target = iframeName;
-    form.hidden = true;
-    const field = document.createElement("input");
-    field.name = "payload";
-    field.value = payload;
-    form.append(field);
-    document.body.append(form);
-    form.submit();
-    document.getElementById("recordStatus").textContent = "กำลังส่งข้อมูลไป Google Sheet";
-    window.setTimeout(() => { form.remove(); iframe.remove(); }, 15000);
-  } catch (error) {
-    console.warn("ไม่สามารถส่งข้อมูลแบบฟอร์มไป Google Sheet ได้", error);
+  if (!record?.id) {
+    console.warn("ไม่สามารถส่งข้อมูลไป Google Sheet ได้: ไม่มีรหัสรอบการเล่น");
+    return false;
   }
+  if (sheetSyncingSessionIds.has(record.id)) return false;
 
+  sheetSyncingSessionIds.add(record.id);
+  const payload = JSON.stringify({ action: "save", record });
   try {
+    document.getElementById("recordStatus").textContent = "กำลังส่งข้อมูลไป Google Sheet";
     await fetch(googleSheetWebAppUrl, {
       method: "POST",
       mode: "no-cors",
@@ -258,13 +241,12 @@ async function syncRecordToGoogleSheet(record) {
     window.setTimeout(() => {
       document.getElementById("recordStatus").textContent = "ส่งข้อมูลไป Google Sheet แล้ว";
     }, 500);
-    window.setTimeout(() => {
-      document.getElementById("recordStatus").textContent = "ส่งข้อมูลไป Google Sheet แล้ว";
-    }, 500);
     return true;
   } catch (error) {
     console.warn("ไม่สามารถส่งข้อมูลไป Google Sheet ได้", error);
     return false;
+  } finally {
+    sheetSyncingSessionIds.delete(record.id);
   }
 }
 
@@ -384,6 +366,7 @@ function answerTest(answer) {
 function prepareGame() {
   clearInterval(timerId);
   timerId = null;
+  gameFinished = false;
   gameAttempts += 1;
   currentGameAttempt = { attemptNumber: gameAttempts, answers: [], startedAt: new Date().toISOString() };
   currentSession.attempts = gameAttempts;
@@ -444,6 +427,7 @@ function updateQuestProgress(completedCount) {
 }
 
 function beginRound() {
+  if (timerId !== null || gameFinished) return;
   document.getElementById("gameStartOverlay").classList.add("hidden");
   document.getElementById("gameFeedback").textContent = "กำลังเตรียมกล้อง...";
   timerId = window.setInterval(() => {
@@ -517,6 +501,8 @@ function updateTimer() {
 }
 
 function finishGame(didSurvive) {
+  if (gameFinished) return;
+  gameFinished = true;
   clearInterval(timerId);
   timerId = null;
   clearTimeout(advanceId);
@@ -587,6 +573,7 @@ function loadRecords() {
 }
 
 function saveResult() {
+  if (currentSession.status === "completed") return;
   currentSession.score = gameCorrect * 10;
   currentSession.correct = gameCorrect;
   currentSession.preTest = preTestScore;
@@ -597,6 +584,7 @@ function saveResult() {
   currentSession.completedAt = new Date().toISOString();
   currentSession.playedAt = currentSession.completedAt;
   persistSession();
+  syncRecordToGoogleSheet(currentSession);
 }
 
 function renderRecords() {
@@ -749,7 +737,7 @@ async function startCamera() {
     handTracker.setOptions({ maxNumHands: 1, modelComplexity: 1, minDetectionConfidence: 0.65, minTrackingConfidence: 0.55 });
     handTracker.onResults(handleHandResults);
     status.textContent = "กล้องทำงานแล้ว · ยกมือให้อยู่ในกรอบ";
-    document.getElementById("inputMode").textContent = "กำหมัดแล้วพุ่งมือไปยังซ้าย/ขวาและบน/ล่าง";
+    document.getElementById("inputMode").textContent = "เล็งมือไปยังคำตอบทั้ง 4 ช่องแล้วพุ่งมือ";
     previousHandPoint = null;
     cameraLoop();
   } catch (error) {
@@ -808,35 +796,90 @@ function handleHandResults(results) {
 
   const wrist = landmarks[0];
   const palm = landmarks[9];
+  const palmCenter = { x: (wrist.x + palm.x) / 2, y: (wrist.y + palm.y) / 2 };
   const point = {
-    x: ((1 - palm.x) * renderedWidth + offsetX) / width,
-    y: (palm.y * renderedHeight + offsetY) / height,
+    x: (width - (palmCenter.x * renderedWidth + offsetX)) / width,
+    y: (palmCenter.y * renderedHeight + offsetY) / height,
   };
-  const speed = previousHandPoint ? Math.hypot(point.x - previousHandPoint.x, point.y - previousHandPoint.y) : 0;
-  previousHandPoint = point;
-  document.getElementById("cameraStatus").textContent = "พบมือแล้ว · กำหมัดแล้วพุ่งมือเพื่อต่อย";
-
-  const curledFingers = [[8, 5], [12, 9], [16, 13], [20, 17]].filter(([tip, base]) => distance(landmarks[tip], wrist) < distance(landmarks[base], wrist) * 1.05).length;
   const now = performance.now();
-  if (curledFingers >= 3 && speed > 0.075 && now - lastPunchAt > 850) {
+  const elapsed = previousHandPoint ? now - previousHandPoint.time : 0;
+  const displacement = previousHandPoint ? Math.hypot(point.x - previousHandPoint.x, point.y - previousHandPoint.y) : 0;
+  const speed = elapsed > 0 ? displacement / (elapsed / 1000) : 0;
+  const previousPoint = previousHandPoint;
+  previousHandPoint = { ...point, time: now };
+  document.getElementById("cameraStatus").textContent = "พบมือแล้ว · เล็งไปยังคำตอบแล้วพุ่งมือเพื่อต่อย";
+
+  const punchDetected = previousPoint &&
+    elapsed <= 300 &&
+    displacement >= 0.025 &&
+    speed >= 0.2;
+  if (!punchDetected || (lastPunchAt && now - lastPunchAt <= 850) || locked) return;
+
+  const frameBounds = document.getElementById("cameraFrame").getBoundingClientRect();
+  const start = {
+    x: frameBounds.left + previousPoint.x * frameBounds.width,
+    y: frameBounds.top + previousPoint.y * frameBounds.height
+  };
+  const end = {
+    x: frameBounds.left + point.x * frameBounds.width,
+    y: frameBounds.top + point.y * frameBounds.height
+  };
+  const targetButton = findPunchTarget(start, end);
+  if (targetButton && !targetButton.disabled) {
     lastPunchAt = now;
-    const frameBounds = document.getElementById("cameraFrame").getBoundingClientRect();
-    const screenX = frameBounds.left + point.x * frameBounds.width;
-    const screenY = frameBounds.top + point.y * frameBounds.height;
-    const targetButton = iceButtons.find((button) => {
-      const bounds = button.getBoundingClientRect();
-      return screenX >= bounds.left && screenX <= bounds.right && screenY >= bounds.top && screenY <= bounds.bottom;
-    });
-    if (targetButton && !targetButton.disabled) {
-      const [side, row] = targetButton.dataset.zone.split("-");
-      document.getElementById("cameraStatus").textContent = `ต่อยก้อนน้ำแข็ง${side === "left" ? "ซ้าย" : "ขวา"}${row === "top" ? "บน" : "ล่าง"}!`;
-      chooseIce(targetButton);
-    }
+    const [side, row] = targetButton.dataset.zone.split("-");
+    document.getElementById("cameraStatus").textContent = `ต่อยก้อนน้ำแข็ง${side === "left" ? "ซ้าย" : "ขวา"}${row === "top" ? "บน" : "ล่าง"}!`;
+    chooseIce(targetButton);
   }
 }
 
-function distance(first, second) {
-  return Math.hypot(first.x - second.x, first.y - second.y, (first.z || 0) - (second.z || 0));
+function findPunchTarget(start, end) {
+  const targetAtEnd = iceButtons.find((button) => {
+    if (button.disabled) return false;
+    const bounds = button.getBoundingClientRect();
+    return end.x >= bounds.left && end.x <= bounds.right &&
+      end.y >= bounds.top && end.y <= bounds.bottom;
+  });
+  if (targetAtEnd) return targetAtEnd;
+
+  let lastTarget = null;
+  let lastEntry = -Infinity;
+
+  for (const button of iceButtons) {
+    if (button.disabled) continue;
+    const bounds = button.getBoundingClientRect();
+    const entry = segmentRectEntry(start, end, bounds);
+    if (entry !== null && entry > lastEntry) {
+      lastTarget = button;
+      lastEntry = entry;
+    }
+  }
+
+  return lastTarget;
+}
+
+function segmentRectEntry(start, end, bounds) {
+  const deltaX = end.x - start.x;
+  const deltaY = end.y - start.y;
+  let minEntry = 0;
+  let maxEntry = 1;
+
+  for (const [origin, delta, minimum, maximum] of [
+    [start.x, deltaX, bounds.left, bounds.right],
+    [start.y, deltaY, bounds.top, bounds.bottom]
+  ]) {
+    if (delta === 0) {
+      if (origin < minimum || origin > maximum) return null;
+      continue;
+    }
+    const first = (minimum - origin) / delta;
+    const second = (maximum - origin) / delta;
+    minEntry = Math.max(minEntry, Math.min(first, second));
+    maxEntry = Math.min(maxEntry, Math.max(first, second));
+    if (minEntry > maxEntry) return null;
+  }
+
+  return minEntry;
 }
 
 function stopCamera() {
@@ -906,7 +949,6 @@ document.addEventListener("keydown", (event) => {
 
 renderRecords();
 renderLeaderboard();
-syncExistingRecordsToGoogleSheet();
 document.getElementById("syncSheetsButton")?.addEventListener("click", () => {
   document.getElementById("recordStatus").textContent = "กำลังส่งข้อมูลทั้งหมดไป Google Sheet";
   syncExistingRecordsToGoogleSheet();
